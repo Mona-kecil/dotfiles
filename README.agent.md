@@ -12,7 +12,7 @@ This guide works on macOS and Omarchy (Arch Linux). It records the choices this 
 
 ## Install the base CLIs
 
-Install Zsh, git, gh, rg, fd, fzf, zoxide, eza, bat, jq, unzip, just, hyperfine, ast-grep, sd, difftastic, watchexec, and Mike Farah's yq. On Linux, put tools that the distro lacks in `~/.local/bin` from upstream release assets.
+Install Zsh, git, gh, rg, fd, fzf, zoxide, eza, bat, jq, unzip, hyperfine, ast-grep, sd, difftastic, watchexec, and Mike Farah's yq. On Linux, put tools that the distro lacks in `~/.local/bin` from upstream release assets.
 
 A Python program is also named `yq`. Check that `yq --version` names `mikefarah/yq`. Call `ast-grep` by that name, because its `sg` alias is missing on some hosts.
 
