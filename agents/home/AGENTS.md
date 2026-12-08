@@ -16,10 +16,11 @@ Call `orchestrator_capabilities` first and use only what its catalog lists. Then
 
 | Row entry | `providerInstanceId` | `model` | `options` |
 | --- | --- | --- | --- |
-| `gpt-6.1-sol @high` | `codex` | `gpt-6.1-sol` | `{ "reasoningEffort": "high" }` |
+| `sol @high` | `codex` | the newest `gpt-*-sol` in the catalog | `{ "reasoningEffort": "high" }` |
 | `opus @high` | `claudeAgent` | `claude-opus-5-5` | `{ "effort": "high" }` |
+| `neon @high` | `antigravity` | `gemini-4-neon` | `{ "thought_level": "high" }` |
 
-Other `gpt-*` and Claude models follow the same shape. The two providers use different effort option names, and the full Claude ID only works here; pstack rows and Claude's `Agent` tool use `opus`.
+Other `gpt-*` and Claude models follow the same shape. Each provider names its effort option differently, and the full Claude ID only works here; pstack rows and Claude's `Agent` tool use `opus`.
 
 The child sees only your `task` text, so include the goal, context, paths, and the evidence you want back.
 
@@ -31,8 +32,8 @@ Outside T3 Code these tools don't exist. If a model can't be reached, say so ins
 
 feature, refactoring: sonnet @high
 bug-fix: sonnet @high
-perf-issue: gpt-6.1-sol @high
-hillclimb: gpt-6.1-sol @high
+perf-issue: neon @high
+hillclimb: neon @high
 judgment and prose: opus @high
 strongest judgment: gpt-6-astra @high, opus @high
 how explorer: sonnet @high
@@ -41,11 +42,11 @@ why investigators: sonnet @high
 why synthesizer: opus @high
 reflect tooling: sonnet @high
 reflect judgment, divergent, synthesizer: opus @high
-arena runners: gpt-6.1-sol @high, opus @xhigh
-arena cross-judge pool: gpt-6.1-sol @high, opus @xhigh
+arena runners: sol @high, opus @xhigh
+arena cross-judge pool: sol @high, opus @xhigh
 swarm workers: sonnet @high
-architect runners: gpt-6.1-sol @high, opus @xhigh
-interrogate reviewers: gpt-6.1-sol @high, opus @xhigh
+architect runners: sol @high, opus @xhigh
+interrogate reviewers: sol @high, opus @xhigh
 thermos reviewers: opus @high
 no-comments reviewer: sonnet @high
 
