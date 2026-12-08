@@ -68,3 +68,10 @@ fi
 alias lt="ls -lt"
 alias lta="ls -la"
 alias ltr="ls -ltR"
+alias get_idf='. $HOME/esp/esp-idf/export.sh'
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
