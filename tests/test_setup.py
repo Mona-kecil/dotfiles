@@ -82,7 +82,7 @@ command = "echo ready"
         deploy.deploy(self.home, apply=True)
         self.assertEqual((conflict / "SKILL.md").read_text(), "local version")
         self.assertFalse((self.home / ".claude/skills/grill-me").exists())
-        for base in (".agents/skills", ".claude/skills", ".codex/skills"):
+        for base in (".agents/skills", ".claude/skills", ".codex/skills", ".gemini/config/skills"):
             path = self.home / base / "grilling/SKILL.md"
             self.assertEqual(path.read_text(), (REPO / "agents/skills/grilling/SKILL.md").read_text())
         deploy.deploy(self.home, apply=True)

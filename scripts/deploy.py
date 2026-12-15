@@ -150,7 +150,7 @@ def deploy(target_home, apply=False):
             continue
         links = [(skill, shared)] + [
             (shared, target_home / agent / "skills" / skill.name)
-            for agent in (".claude", ".codex")
+            for agent in (".claude", ".codex", ".gemini/config")
         ]
         for source, destination in links:
             if destination.is_symlink() and os.readlink(destination) == str(source):

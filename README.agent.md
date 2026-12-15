@@ -23,7 +23,7 @@ A Python program is also named `yq`. Check that `yq --version` names `mikefarah/
 - `~/.zshenv`, `~/.zprofile`, and `~/.zshrc` point to `shell/`.
 - `~/.claude/settings.json` points to `agents/claude/settings.json`.
 - `~/AGENTS.md` and `~/.codex/AGENTS.md` both point to `agents/home/AGENTS.md`. Codex reads `~/AGENTS.md` only when the project root is `~`, so it needs its own link.
-- Each folder in `agents/skills/` is linked into `~/.agents/skills/`, `~/.claude/skills/`, and `~/.codex/skills/`. The script skips a skill path that something else already owns.
+- Each folder in `agents/skills/` is linked into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, and `~/.gemini/config/skills/`. The script skips a skill path that something else already owns.
 
 The script merges `agents/codex/config.base.toml` into `~/.codex/config.toml` instead of linking it. The merge keeps every host value that the base does not set, such as project trust, MCP servers, and host plugins. It writes a regular file with mode 0600. A run with nothing to change leaves the file untouched.
 
