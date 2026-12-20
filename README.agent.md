@@ -37,6 +37,15 @@ Install fnm with `--skip-shell --install-dir "$HOME/.local/bin"` on Linux, or fr
 
 Install uv with `UV_INSTALL_DIR="$HOME/.local/bin" UV_NO_MODIFY_PATH=1`. Then run `uv python install 3.13`, `uv tool install ruff`, and `uv tool install ty`. Do not create global `python` or `python3` links.
 
+## Install Anomaly's agent tools
+
+These match `AGENTS.md`, which tells agents to prefer `strobe` and `tear`.
+
+- Blood drop-ins: on macOS, `brew install anomalyco/tap/blood-tools`. On Linux, run `scripts/install-blood-tools.py` for the plan, then `--apply`. It reads the same tap formulas, checks each sha256 and installs `blood-tools`, `bgrep`, `bfd`, `bjq`, `bdu` and `bawk` into `~/.local/bin`. Then run `blood-tools shim --all`. The shims in `~/.blood/shims` run the Blood tool and fall back to the real `rg`, `fd`, `du`, `jq` or `awk`; `blood-tools status` shows fallbacks. `.zshenv` puts the shim folder first. On an Omarchy host that keeps bash, add `[[ -d "$HOME/.blood/shims" ]] && PATH="$HOME/.blood/shims:$PATH"` to `~/.bashrc` right after the Omarchy `env-bootstrap` line, above the interactive-only return.
+- strobe: `bunx @hona/strobe up --skip deep`. The unscoped npm `strobe` is an unrelated package. `strobe up` installs the binary, daemon and MCP, but writes its skill only for the agents it detects, so copy it into `~/.agents/skills/strobe` if it lands elsewhere.
+- tear: `npm i -g @anomaly/tear`, then `tear skill > ~/.agents/skills/tear/SKILL.md`.
+- Link `~/.agents/skills/strobe` and `~/.agents/skills/tear` into `~/.claude/skills/`, `~/.codex/skills/` and `~/.gemini/config/skills/`.
+
 ## Install Claude Code
 
 Use the native installer at `https://claude.ai/install.sh`. It puts the binary at `~/.local/bin/claude`.

@@ -2,6 +2,7 @@
 typeset -U path
 export FNM_DIR="${FNM_DIR:-$HOME/.local/share/fnm}"
 path=(
+  "$HOME/.blood/shims"
   "$HOME/.local/bin"
   "$HOME/.cargo/bin"
   "$FNM_DIR/aliases/default/bin"
