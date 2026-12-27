@@ -5,7 +5,7 @@ Prefer `strobe` (benchmarks/profiling), `tear` (property/model tests), `ast-grep
 
 ## API keys and tokens
 
-Deadbolt (`deadbolt`) holds every API key and token. It syncs between the Omarchy machine and the MacBook, so a key stored on one reaches the other. Do not keep keys in worktree files, shell profiles, notes or chat. Worktrees get deleted, and a key kept there is lost.
+Deadbolt (`deadbolt`) holds every API key and token. It syncs between the Ubuntu machine and the MacBook, so a key stored on one reaches the other. Do not keep keys in worktree files, shell profiles, notes or chat. Worktrees get deleted, and a key kept there is lost.
 
 - Look first: `deadbolt ls`. Name items `<service>-<project>-<purpose>`, such as `cloudflare-fud-ci`.
 - Pass a key by reference, never by value: `deadbolt run --env CLOUDFLARE_API_TOKEN=deadbolt://cloudflare-fud-ci/credential -- <command>`. For a local env file, write a template of `KEY=deadbolt://…` lines and use `deadbolt run --env-file <template>` or `deadbolt inject`.
